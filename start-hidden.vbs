@@ -1,3 +1,4 @@
+' Unofficial Discord Rich Presence for T3 Code. Not affiliated with T3 Code or Discord.
 ' Launches the presence bridge with no console window. Logs go to presence.log.
 Set fso = CreateObject("Scripting.FileSystemObject")
 dir = fso.GetParentFolderName(WScript.ScriptFullName)

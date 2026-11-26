@@ -1,4 +1,6 @@
-// T3 Code -> Discord Rich Presence bridge.
+// Unofficial Discord Rich Presence for T3 Code.
+// Not affiliated with, endorsed by, or supported by T3 Code, its developers, or Discord.
+//
 // Watches the T3 Code desktop window title ("<project> / <thread>") and mirrors it
 // to Discord over the local RPC pipe. No dependencies; Windows only.
 
@@ -12,8 +14,12 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_PATH = path.join(DIR, "config.json");
 const PID_PATH = path.join(DIR, ".presence.pid");
 
+// Shared Discord application for this project. Application IDs are public; set
+// "clientId" in config.json to use your own application instead.
+const SHARED_CLIENT_ID = "1575441007443447818";
+
 const DEFAULTS = {
-  clientId: "",
+  clientId: SHARED_CLIENT_ID,
   exeName: "T3 Code (Beta).exe",
   pollSeconds: 5,
   showProject: true,
@@ -46,7 +52,9 @@ function loadConfig() {
   } catch (err) {
     if (err.code !== "ENOENT") log("config.json unreadable:", err.message);
   }
-  return { ...DEFAULTS, ...user };
+  const cfg = { ...DEFAULTS, ...user };
+  if (!/^\d{17,20}$/.test(String(cfg.clientId ?? ""))) cfg.clientId = SHARED_CLIENT_ID;
+  return cfg;
 }
 
 // ---------- single instance ----------
@@ -299,10 +307,7 @@ class DiscordIpc {
 async function main() {
   claimSingleInstance();
   let cfg = loadConfig();
-  if (!/^\d{17,20}$/.test(cfg.clientId)) {
-    log(`Set "clientId" in ${CONFIG_PATH} to your Discord application's ID.`);
-    process.exit(1);
-  }
+  log("Unofficial Discord presence for T3 Code. Not affiliated with T3 Code or Discord.");
 
   let ipc = null;
   let connecting = false;

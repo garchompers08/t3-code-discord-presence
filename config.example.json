@@ -1,10 +1,7 @@
 {
-  "clientId": "YOUR_DISCORD_APPLICATION_ID",
   "showProject": true,
   "showScratchTitle": true,
   "showThreadTitle": false,
   "verbSeconds": 20,
-  "largeImageKey": "",
-  "largeImageText": "T3 Code",
   "buttons": []
 }

@@ -13,6 +13,6 @@ $s = $sh.CreateShortcut($lnk)
 $s.TargetPath = "$env:WINDIR\System32\wscript.exe"
 $s.Arguments = '"' + (Join-Path $dir 'start-hidden.vbs') + '"'
 $s.WorkingDirectory = $dir
-$s.Description = 'T3 Code -> Discord Rich Presence'
+$s.Description = 'Unofficial Discord Rich Presence for T3 Code (not affiliated with T3 Code)'
 $s.Save()
 "Installed $lnk"
