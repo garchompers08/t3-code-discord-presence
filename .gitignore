@@ -1,0 +1,4 @@
+config.json
+presence.log
+.presence.pid
+node_modules/
