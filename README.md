@@ -24,7 +24,19 @@ Every 5 seconds the script:
 
 When T3 Code closes, the activity is cleared. If Discord isn't running, the script keeps retrying in the background.
 
-## Setup
+## Setup with an AI agent
+
+If you use Claude Code, Codex, Cursor or a similar agent, paste this into it:
+
+```
+Clone https://github.com/garchompers08/t3-code-discord-presence and set it up for me by following AGENTS.md in the repo.
+```
+
+The agent checks your prerequisites, walks you through creating the Discord application, writes the config, tests the connection and starts the script. It asks before adding it to startup. The instructions it follows are in [AGENTS.md](AGENTS.md).
+
+There is one step only you can do: creating the Discord application and copying its ID. The agent tells you how.
+
+## Manual setup
 
 1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and create a new application. Name it `T3 Code`. Discord shows this name after "Playing".
 2. Under General Information, set the app icon to `t3code-icon-512.png` from this repo and save.
@@ -88,6 +100,7 @@ All keys are optional except `clientId`. The file is re-read on every poll, so c
 | `start-hidden.vbs` | Runs the script with no console window. |
 | `install-startup.ps1` | Adds or removes the Startup folder shortcut. |
 | `t3code-icon-512.png` | Icon for the Discord application. |
+| `AGENTS.md` | Setup instructions for AI agents. `CLAUDE.md` points to it. |
 
 ## Disclaimer
 
